@@ -32,7 +32,12 @@ def func19():
 
 
 def func23():
-    print("[заглушка] Функция 23 будет реализована позже.")
+    """Найти сумму всех элементов, расположенных на главной диагонали."""
+    if not is_ready():
+        return
+    n = min(rows, cols)
+    s = sum(array[i][i] for i in range(n))
+    print(f"Сумма элементов главной диагонали: {s}")
 
 
 def func29():
