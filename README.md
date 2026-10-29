@@ -6,3 +6,5 @@
 
 ## Запуск
 python main.py
+
+Версия A
