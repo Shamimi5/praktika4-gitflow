@@ -19,7 +19,16 @@ def func16():
 
 
 def func19():
-    print("[заглушка] Функция 19 будет реализована позже.")
+    """Поменять местами первый и последний столбец."""
+    if not is_ready():
+        return
+    if cols < 2:
+        print("В массиве меньше двух столбцов — обмен невозможен.")
+        return
+    for i in range(rows):
+        array[i][0], array[i][cols - 1] = array[i][cols - 1], array[i][0]
+    print("Первый и последний столбцы поменяны местами.")
+    show_array()
 
 
 def func23():
