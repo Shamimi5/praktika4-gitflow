@@ -5,11 +5,30 @@ cols = 0
 array = None
 
 def func16():
-    print("[заглушка] Функция 16 будет реализована позже.")
+    """Вывести номера строк, в которых есть хотя бы один элемент, равный 10."""
+    if not is_ready():
+        return
+    found = []
+    for i, row in enumerate(array):
+        if 10 in row:
+            found.append(i + 1)
+    if found:
+        print("Номера строк (нумерация с 1), содержащих элемент 10:", found)
+    else:
+        print("Строк, содержащих элемент 10, не найдено.")
 
 
 def func19():
-    print("[заглушка] Функция 19 будет реализована позже.")
+    """Поменять местами первый и последний столбец."""
+    if not is_ready():
+        return
+    if cols < 2:
+        print("В массиве меньше двух столбцов — обмен невозможен.")
+        return
+    for i in range(rows):
+        array[i][0], array[i][cols - 1] = array[i][cols - 1], array[i][0]
+    print("Первый и последний столбцы поменяны местами.")
+    show_array()
 
 
 def func23():
