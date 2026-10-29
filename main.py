@@ -41,7 +41,17 @@ def func23():
 
 
 def func29():
-    print("[заглушка] Функция 29 будет реализована позже.")
+    """Заменить все элементы, меньшие суммы элементов первой строки, на эту сумму."""
+    if not is_ready():
+        return
+    first_sum = sum(array[0])
+    print(f"Сумма элементов первой строки: {first_sum}")
+    for i in range(rows):
+        for j in range(cols):
+            if array[i][j] < first_sum:
+                array[i][j] = first_sum
+    print("Все элементы, меньшие суммы первой строки, заменены на эту сумму.")
+    show_array()
 
 
 def func31():
