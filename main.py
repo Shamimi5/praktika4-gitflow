@@ -55,7 +55,23 @@ def func29():
 
 
 def func31():
-    print("[заглушка] Функция 31 будет реализована позже.")
+    """Сумма положительных элементов в строках, не содержащих нулевых элементов."""
+    if not is_ready():
+        return
+    total = 0
+    used_rows = []
+    for i, row in enumerate(array):
+        if 0 in row:
+            continue
+        used_rows.append(i + 1)
+        for v in row:
+            if v > 0:
+                total += v
+    if used_rows:
+        print("Строки без нулевых элементов (нумерация с 1):", used_rows)
+    else:
+        print("Строк без нулевых элементов нет.")
+    print(f"Сумма положительных элементов в этих строках: {total}")
 
 def is_ready():
     if array is None:
