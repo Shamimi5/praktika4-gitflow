@@ -5,7 +5,17 @@ cols = 0
 array = None
 
 def func16():
-    print("[заглушка] Функция 16 будет реализована позже.")
+    """Вывести номера строк, в которых есть хотя бы один элемент, равный 10."""
+    if not is_ready():
+        return
+    found = []
+    for i, row in enumerate(array):
+        if 10 in row:
+            found.append(i + 1)
+    if found:
+        print("Номера строк (нумерация с 1), содержащих элемент 10:", found)
+    else:
+        print("Строк, содержащих элемент 10, не найдено.")
 
 
 def func19():
