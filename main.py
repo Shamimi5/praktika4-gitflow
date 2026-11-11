@@ -1,12 +1,8 @@
 import random
 
-rows = 0
-cols = 0
-array = None
-
-def func16():
+def func16(array):
     """Вывести номера строк, в которых есть хотя бы один элемент, равный 10."""
-    if not is_ready():
+    if not is_ready(array):
         return
     found = []
     for i, row in enumerate(array):
@@ -18,9 +14,9 @@ def func16():
         print("Строк, содержащих элемент 10, не найдено.")
 
 
-def func19():
+def func19(array, rows, cols):
     """Поменять местами первый и последний столбец."""
-    if not is_ready():
+    if not is_ready(array):
         return
     if cols < 2:
         print("В массиве меньше двух столбцов — обмен невозможен.")
@@ -28,21 +24,21 @@ def func19():
     for i in range(rows):
         array[i][0], array[i][cols - 1] = array[i][cols - 1], array[i][0]
     print("Первый и последний столбцы поменяны местами.")
-    show_array()
+    show_array(array, rows, cols)
 
 
-def func23():
+def func23(array, rows, cols):
     """Найти сумму всех элементов, расположенных на главной диагонали."""
-    if not is_ready():
+    if not is_ready(array):
         return
     n = min(rows, cols)
     s = sum(array[i][i] for i in range(n))
     print(f"Сумма элементов главной диагонали: {s}")
 
 
-def func29():
+def func29(array, rows, cols):
     """Заменить все элементы, меньшие суммы элементов первой строки, на эту сумму."""
-    if not is_ready():
+    if not is_ready(array):
         return
     first_sum = sum(array[0])
     print(f"Сумма элементов первой строки: {first_sum}")
@@ -51,12 +47,12 @@ def func29():
             if array[i][j] < first_sum:
                 array[i][j] = first_sum
     print("Все элементы, меньшие суммы первой строки, заменены на эту сумму.")
-    show_array()
+    show_array(array, rows, cols)
 
 
-def func31():
+def func31(array):
     """Сумма положительных элементов в строках, не содержащих нулевых элементов."""
-    if not is_ready():
+    if not is_ready(array):
         return
     total = 0
     used_rows = []
@@ -73,7 +69,7 @@ def func31():
         print("Строк без нулевых элементов нет.")
     print(f"Сумма положительных элементов в этих строках: {total}")
 
-def is_ready():
+def is_ready(array):
     if array is None:
         print("Сначала создайте массив (пункты 1 и 2).")
         return False
@@ -81,25 +77,23 @@ def is_ready():
 
 
 def input_size():
-    global rows, cols, array
     try:
         r = int(input("Введите количество строк: "))
         c = int(input("Введите количество столбцов: "))
     except ValueError:
         print("Ошибка: размеры должны быть целыми числами.")
-        return
+        return 0, 0
     if r <= 0 or c <= 0:
         print("Ошибка: размеры должны быть положительными.")
-        return
-    rows, cols = r, c
-    array = None
-    print(f"Размер массива задан: {rows} x {cols}. Теперь создайте массив (пункт 2).")
+        return 0, 0
+    print(f"Размер массива задан: {r} x {c}. Теперь создайте массив (пункт 2).")
+    return r, c
 
 
-def create_array():
+def create_array(rows, cols):
     if rows == 0 or cols == 0:
         print("Сначала введите размер массива (пункт 1).")
-        return
+        return None
     while True:
         print("\nСоздание массива:")
         print("1. Вручную")
@@ -107,18 +101,15 @@ def create_array():
         print("3. Назад")
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
-            create_manual()
-            return
+            return create_manual(rows, cols)
         elif choice == "2":
-            create_auto()
-            return
+            return create_auto(rows, cols)
         elif choice == "3":
-            return
+            return None
         else:
             print("Неверный выбор.")
 
-def create_manual():
-    global array
+def create_manual(rows, cols):
     arr = []
     for i in range(rows):
         row = []
@@ -131,16 +122,15 @@ def create_manual():
                     print("Ошибка: введите целое число.")
             row.append(v)
         arr.append(row)
-    array = arr
     print("Массив создан вручную.")
+    return arr
     
-def create_auto():
-    global array
-    array = [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+def create_auto(rows, cols):
     print("Массив создан автоматически (случайные числа от 0 до 100).")
+    return [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
 
-def show_array():
-    if not is_ready():
+def show_array(array, rows, cols):
+    if not is_ready(array):
         return
     print("\nМассив:")
     header = "      " + " ".join(f"{j:4d}" for j in range(cols))
@@ -150,13 +140,13 @@ def show_array():
         print(line)
 
 
-def functions_menu():
+def functions_menu(array, rows, cols):
     funcs = [
-        ("16", "Вывести номера строк, в которых есть хотя бы один элемент, равный 10", func16),
-        ("19", "Поменять местами первый и последний столбец", func19),
-        ("23", "Найти сумму всех элементов, расположенных на главной диагонали", func23),
-        ("29", "Заменить все элементы, меньшие суммы элементов первой строки, на эту сумму", func29),
-        ("31", "Вычислить сумму положительных элементов в строках, не содержащих нулевых элементов", func31),
+        ("16", "Вывести номера строк, в которых есть хотя бы один элемент, равный 10", lambda: func16(array)),
+        ("19", "Поменять местами первый и последний столбец", lambda: func19(array, rows, cols)),
+        ("23", "Найти сумму всех элементов, расположенных на главной диагонали", lambda: func23(array, rows, cols)),
+        ("29", "Заменить все элементы, меньшие суммы элементов первой строки, на эту сумму", lambda: func29(array, rows, cols)),
+        ("31", "Вычислить сумму положительных элементов в строках, не содержащих нулевых элементов", lambda: func31(array)),
     ]
     while True:
         print("\nФункции варианта 21:")
@@ -174,6 +164,11 @@ def functions_menu():
 
 
 def main():
+    
+    rows = 0
+    cols = 0
+    array = None
+    
     while True:
         print("\n===== Главное меню =====")
         print("1. Ввод размера массива")
@@ -183,16 +178,17 @@ def main():
         print("5. Выход")
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
-            input_size()
+            rows, cols = input_size()
+            array = None
         elif choice == "2":
-            create_array()
+            array = create_array(rows, cols)
         elif choice == "3":
-            show_array()
+            show_array(array, rows, cols)
         elif choice == "4":
             if array is None:
                 print("Сначала создайте массив (пункты 1 и 2).")
             else:
-                functions_menu()
+                functions_menu(array, rows, cols)
         elif choice == "5":
             print("Выход из программы.")
             break
