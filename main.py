@@ -1,5 +1,6 @@
 import random
 import copy
+import os
 
 def is_ready(array: list[list[int]] | None) -> bool:
     """Проверяет, создан ли массив."""
@@ -170,6 +171,24 @@ def functions_menu(array: list[list[int]]) -> None:
             print("Неверный выбор.")
 
 
+def save_array_to_file(array: list[list[int]] | None, filename: str = "array_report.txt") -> None:
+    """Сохраняет текущий массив и его статистику в текстовый файл рядом со скриптом."""
+    if not is_ready(array):
+        return
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    filepath = os.path.join(base_dir, filename)
+    flat = [v for row in array for v in row]
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(f"Размер массива: {len(array)} x {len(array[0])}\n")
+        f.write(f"Минимальный элемент: {min(flat)}\n")
+        f.write(f"Максимальный элемент: {max(flat)}\n")
+        f.write(f"Сумма всех элементов: {sum(flat)}\n\n")
+        f.write("Содержимое массива:\n")
+        for row in array:
+            f.write(" ".join(f"{v:4d}" for v in row) + "\n")
+    print(f"Файл успешно сохранён по пути: {filepath}")
+
+
 def main() -> None:
     rows, cols = 0, 0
     array = None
@@ -180,7 +199,8 @@ def main() -> None:
         print("2. Создание массива")
         print("3. Просмотр массива")
         print("4. Выполнение функций")
-        print("5. Выход")
+        print("5. Сохранить массив в файл")
+        print("6. Выход")
         choice = input("Выберите пункт: ").strip()
         if choice == "1":
             rows, cols = input_size()
@@ -197,6 +217,8 @@ def main() -> None:
             else:
                 functions_menu(array)
         elif choice == "5":
+            save_array_to_file(array)
+        elif choice == "6":
             print("Выход из программы.")
             break
         else:
