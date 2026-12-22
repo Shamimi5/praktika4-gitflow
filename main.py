@@ -1,5 +1,5 @@
 import random
-
+import copy
 
 def is_ready(array: list[list[int]] | None) -> bool:
     """Проверяет, создан ли массив."""
@@ -41,10 +41,11 @@ def swap_first_last_cols(array: list[list[int]]) -> None:
     if cols < 2:
         print("В массиве меньше двух столбцов — обмен невозможен.")
         return
-    for row in array:
+    working_array = copy.deepcopy(array)
+    for row in working_array:
         row[0], row[-1] = row[-1], row[0]
     print("Первый и последний столбцы поменяны местами.")
-    show_array(array)
+    show_array(working_array)
 
 
 def main_diagonal_sum(array: list[list[int]]) -> None:
@@ -60,14 +61,15 @@ def replace_less_than_first_row_sum(array: list[list[int]]) -> None:
     """Функция 29: Заменить все элементы, меньшие суммы элементов первой строки, на эту сумму."""
     if not is_ready(array):
         return
-    first_sum = sum(array[0])
+    working_array = copy.deepcopy(array)
+    first_sum = sum(working_array[0])
     print(f"Сумма элементов первой строки: {first_sum}")
-    for i in range(len(array)):
-        for j in range(len(array[0])):
-            if array[i][j] < first_sum:
-                array[i][j] = first_sum
+    for i in range(len(working_array)):
+        for j in range(len(working_array[0])):
+            if working_array[i][j] < first_sum:
+                working_array[i][j] = first_sum
     print("Все элементы, меньшие суммы первой строки, заменены на эту сумму.")
-    show_array(array)
+    show_array(working_array)
 
 
 def sum_positive_in_nonzero_rows(array: list[list[int]]) -> None:
@@ -118,9 +120,9 @@ def create_manual(rows: int, cols: int) -> list[list[int]]:
 
 
 def create_auto(rows: int, cols: int) -> list[list[int]]:
-    """Заполняет массив случайными числами от 0 до 100."""
-    print("Массив создан автоматически (случайные числа от 0 до 100).")
-    return [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+    """Заполняет массив случайными числами от -20 до 100."""
+    print("Массив создан автоматически (случайные числа от -20 до 100).")
+    return [[random.randint(-20, 100) for _ in range(cols)] for _ in range(rows)]
 
 
 def create_array(rows: int, cols: int) -> list[list[int]] | None:
@@ -184,7 +186,9 @@ def main() -> None:
             rows, cols = input_size()
             array = None
         elif choice == "2":
-            array = create_array(rows, cols)
+            new_array = create_array(rows, cols)
+            if new_array is not None:
+                array = new_array
         elif choice == "3":
             show_array(array)
         elif choice == "4":
@@ -197,7 +201,6 @@ def main() -> None:
             break
         else:
             print("Неверный выбор. Повторите ввод.")
-
 
 if __name__ == "__main__":
     main()
